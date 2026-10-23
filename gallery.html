@@ -54,11 +54,11 @@
       </nav>
 
       <!-- Main Gallery Section -->
-      <main class="py-8 sm:py-12 px-4 sm:px-8 max-w-7xl mx-auto w-full flex-grow">
-        <div class="text-center max-w-3xl mx-auto space-y-3 mb-10">
+      <main class="py-8 sm:py-12 px-3 sm:px-8 max-w-7xl mx-auto w-full flex-grow">
+        <div class="text-center max-w-3xl mx-auto space-y-3 mb-8 sm:mb-10">
           <span class="text-xs font-bold uppercase tracking-widest text-ui-indigo block">Visual Archive</span>
-          <h1 class="text-3xl sm:text-5xl font-extrabold text-ui-dark tracking-tight">Galeri Foto Lengkap</h1>
-          <p class="text-xs sm:text-base text-ui-muted leading-relaxed">Eksplorasi seluruh karya fotografi berdasarkan momen, konsep, dan cerita di balik setiap sudut tangkapan lensa.</p>
+          <h1 class="text-2xl sm:text-5xl font-extrabold text-ui-dark tracking-tight">Galeri Foto Lengkap</h1>
+          <p class="text-xs sm:text-base text-ui-muted leading-relaxed px-2">Eksplorasi seluruh karya fotografi berdasarkan momen, konsep, dan cerita di balik setiap sudut tangkapan lensa.</p>
 
           <!-- Follow IG Button -->
           <div class="pt-2">
@@ -69,9 +69,9 @@
           </div>
         </div>
 
-        <!-- Dynamic Full Image Masonry Grid -->
-        <div id="gallery-grid" class="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4 min-h-[400px]">
-          <div class="text-center py-16 text-ui-muted">
+        <!-- Dynamic Full Image Masonry Grid (Diperbarui: columns-2 untuk mobile, gap lebih rapat) -->
+        <div id="gallery-grid" class="columns-2 sm:columns-2 lg:columns-3 gap-2.5 sm:gap-4 space-y-2.5 sm:space-y-4 min-h-[400px]">
+          <div class="text-center py-16 text-ui-muted col-span-full">
             <i class="fas fa-circle-notch animate-spin text-2xl text-ui-indigo mb-2"></i>
             <p class="text-xs font-semibold">Memuat Data Galeri...</p>
           </div>
@@ -122,7 +122,7 @@
           const data = await response.json();
 
           if (!data || data.length === 0) {
-            grid.innerHTML = `<p class="text-center text-xs text-ui-muted py-12">Belum Ada Foto</p>`;
+            grid.innerHTML = `<p class="text-center text-xs text-ui-muted py-12 col-span-full">Belum Ada Foto</p>`;
             return;
           }
 
@@ -132,7 +132,7 @@
           // 1. Buat elemen gambar murni tanpa card/border
           const cardsInfo = reversedData.map(item => {
             const card = document.createElement("div");
-            card.className = "group relative cursor-pointer overflow-hidden rounded-xl bg-gray-100 break-inside-avoid mb-4 inline-block w-full min-h-[150px]";
+            card.className = "group relative cursor-pointer overflow-hidden rounded-lg sm:rounded-xl bg-gray-100 break-inside-avoid mb-2.5 sm:mb-4 inline-block w-full min-h-[100px] sm:min-h-[150px]";
             
             // Mengarahkan ke Google Drive CDN (lh3)
             let finalImgUrl = item.imageUrl || item.imageBase64;
@@ -141,7 +141,7 @@
             }
 
             card.innerHTML = `
-              <div class="img-spinner text-ui-indigo text-xl absolute inset-0 flex items-center justify-center">
+              <div class="img-spinner text-ui-indigo text-lg sm:text-xl absolute inset-0 flex items-center justify-center">
                 <i class="fas fa-circle-notch animate-spin"></i>
               </div>
               
@@ -153,10 +153,10 @@
                 onerror="this.src='https://via.placeholder.com/600x400?text=Image+Error'"
               />
 
-              <!-- Overlay Informasi Foto saat Hover -->
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-4 text-white">
-                <h4 class="text-sm font-bold tracking-wide leading-tight">${item.title || "Untitled Project"}</h4>
-                <div class="flex items-center justify-between mt-1 text-[11px] text-gray-300">
+              <!-- Overlay Informasi Foto saat Hover/Tap -->
+              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-2.5 sm:p-4 text-white">
+                <h4 class="text-xs sm:text-sm font-bold tracking-wide leading-tight line-clamp-1">${item.title || "Untitled Project"}</h4>
+                <div class="flex items-center justify-between mt-0.5 sm:mt-1 text-[9px] sm:text-[11px] text-gray-300">
                   <span>${item.category || "General"}</span>
                   <span>${item.year || "2026"}</span>
                 </div>
@@ -192,7 +192,7 @@
 
         } catch (err) {
           console.error("Error fetching full gallery:", err);
-          grid.innerHTML = `<p class="text-center text-xs text-red-500 py-12">Gagal memuat gambar, muat ulang halaman.</p>`;
+          grid.innerHTML = `<p class="text-center text-xs text-red-500 py-12 col-span-full">Gagal memuat gambar, muat ulang halaman.</p>`;
         }
       }
 
